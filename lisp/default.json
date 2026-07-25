@@ -17,10 +17,8 @@
         "minSave": false,
         "lastPath": ""
     },
-    "search": {
-        "cueSearch": {
-            "action": "focus"
-        }
+    "cueSearch": {
+        "action": "focus"
     },
     "logging": {
         "limit": 10000,
