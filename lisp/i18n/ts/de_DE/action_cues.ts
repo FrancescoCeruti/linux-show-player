@@ -88,9 +88,9 @@
       <translation>Befehls-Cue</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/stop_all.py" line="29"/>
-      <source>Stop-All</source>
-      <translation>Alle stoppen</translation>
+      <location filename="../../../plugins/action_cues/global_action_cue.py" line="29"/>
+      <source>Global Action</source>
+      <translation type="unfinished">Global Action</translation>
     </message>
     <message>
       <location filename="../../../plugins/action_cues/index_action_cue.py" line="39"/>
@@ -101,6 +101,14 @@
       <location filename="../../../plugins/action_cues/volume_control.py" line="54"/>
       <source>Volume Control</source>
       <translation>Lautstärkeregelung</translation>
+    </message>
+  </context>
+  <context>
+    <name>GlobalActionCue</name>
+    <message>
+      <location filename="../../../plugins/action_cues/global_action_cue.py" line="85"/>
+      <source>Action</source>
+      <translation type="unfinished">Action</translation>
     </message>
   </context>
   <context>
@@ -182,11 +190,6 @@
       <translation>Befehl</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/stop_all.py" line="53"/>
-      <source>Stop Settings</source>
-      <translation>Stoppeinstellungen</translation>
-    </message>
-    <message>
       <location filename="../../../plugins/action_cues/index_action_cue.py" line="75"/>
       <source>Action Settings</source>
       <translation>Aktionseinstellungen</translation>
@@ -195,14 +198,6 @@
       <location filename="../../../plugins/action_cues/volume_control.py" line="133"/>
       <source>Volume Settings</source>
       <translation>Lautstärkeeinstellungen</translation>
-    </message>
-  </context>
-  <context>
-    <name>StopAll</name>
-    <message>
-      <location filename="../../../plugins/action_cues/stop_all.py" line="83"/>
-      <source>Stop Action</source>
-      <translation>Stopp-Aktion</translation>
     </message>
   </context>
   <context>
