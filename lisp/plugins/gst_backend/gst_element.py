@@ -16,7 +16,6 @@
 # along with Linux Show Player.  If not, see <http://www.gnu.org/licenses/>.
 
 from collections.abc import Collection
-from typing import Union, Optional
 
 from lisp.backend.media_element import MediaElement, ElementType
 from lisp.core.has_properties import HasInstanceProperties
@@ -64,7 +63,7 @@ class GstMediaElement(MediaElement):
 
     def get_controller(
         self, property_name: str
-    ) -> Optional[GstPropertyController]:
+    ) -> GstPropertyController | None:
         """Return the appropriate element controller for the given property"""
         return None
 
@@ -95,7 +94,7 @@ class GstSrcElement(GstMediaElement):
 
     duration = Property(default=0)
 
-    def input_uri(self) -> Union[SessionURI, type(None)]:
+    def input_uri(self) -> SessionURI | type(None):
         """Return the input uri or None"""
         return None
 

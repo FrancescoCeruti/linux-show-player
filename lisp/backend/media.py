@@ -17,7 +17,6 @@
 
 from abc import abstractmethod
 from enum import Enum
-from typing import Union
 
 from lisp.backend.media_element import MediaElement
 from lisp.core.has_properties import HasProperties
@@ -88,14 +87,14 @@ class Media(HasProperties):
         """Return he current playback time in milliseconds or 0."""
 
     @abstractmethod
-    def element(self, class_name: str) -> Union[MediaElement, type(None)]:
+    def element(self, class_name: str) -> MediaElement | type(None):
         """Return the element with the specified class-name or None
 
         :param class_name: The element class-name
         """
 
     @abstractmethod
-    def input_uri(self) -> Union[SessionURI, type(None)]:
+    def input_uri(self) -> SessionURI | type(None):
         """Return the media SessionURI, or None."""
 
     @abstractmethod

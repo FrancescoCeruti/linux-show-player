@@ -9,12 +9,12 @@ current_dir = os.path.dirname(__file__)
 manifest_path = os.path.join(current_dir, app_id + ".json")
 
 print("Patching flatpak manifest")
-with open(manifest_path, mode="r") as f:
+with open(manifest_path) as f:
     manifest = json.load(f)
 
 # Patch top-level attributes
 manifest["branch"] = app_branch
-manifest["desktop-file-name-suffix"] = " ({})".format(app_branch)
+manifest["desktop-file-name-suffix"] = f" ({app_branch})"
 
 # Patch the app-module to use the correct branch
 for module in manifest["modules"]:

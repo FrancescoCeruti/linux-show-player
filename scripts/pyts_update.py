@@ -3,7 +3,7 @@ import enum
 from dataclasses import dataclass, field
 from os import path
 from pathlib import Path
-from typing import List, Dict, Union, Iterable
+from collections.abc import Iterable
 from xml.etree import ElementTree as ET
 
 
@@ -45,8 +45,8 @@ class TSTranslation:
         Vanished = "vanished"
         Obsolete = "obsolete"
 
-    type: Union[Types, None] = Types.Unfinished
-    translations: List[str] = field(default_factory=list)
+    type: Types | None = Types.Unfinished
+    translations: list[str] = field(default_factory=list)
 
     def update(self, translation: "TSTranslation", obsolete=Obsolete.Nothing):
         if obsolete == Obsolete.Nothing:
@@ -165,7 +165,7 @@ class TSMessage:
 @dataclass
 class TSContext:
     name: str
-    messages: Dict[int, TSMessage] = field(default_factory=dict)
+    messages: dict[int, TSMessage] = field(default_factory=dict)
 
     def add(self, message: TSMessage, obsolete=Obsolete.Nothing):
         message_key = message.key()
@@ -260,7 +260,7 @@ class TSTranslations:
 
         return element
 
-    def write(self, file: Union[str, Path]):
+    def write(self, file: str | Path):
         filename = file if isinstance(file, str) else file.as_posix()
 
         root_element = self.to_xml()
@@ -275,7 +275,7 @@ class TSTranslations:
         return str(self.contexts)
 
     @staticmethod
-    def from_file(file: Union[str, Path]):
+    def from_file(file: str | Path):
         filename = file if isinstance(file, str) else file.as_posix()
 
         return TSTranslations.from_xml(ET.parse(filename).getroot())
@@ -322,14 +322,14 @@ class PyTrFinder:
         self.destination = destination
         self.translations = TSTranslations(language, src_language)
 
-    def find_in_files(self, files: Iterable[Union[str, Path]]):
+    def find_in_files(self, files: Iterable[str | Path]):
         for file in files:
             self.find_in_file(file)
 
-    def find_in_file(self, file: Union[str, Path]):
+    def find_in_file(self, file: str | Path):
         filename = file if isinstance(file, str) else file.as_posix()
 
-        with open(filename, "r", encoding="utf-8") as file_io:
+        with open(filename, encoding="utf-8") as file_io:
             self.find_in_code(file_io.read(), filename)
 
     def find_in_code(self, source_code: str, filename: str):

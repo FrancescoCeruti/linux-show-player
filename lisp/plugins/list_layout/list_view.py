@@ -17,7 +17,6 @@
 
 from dataclasses import dataclass
 from functools import partial
-from typing import Type
 
 from PyQt5.QtCore import (
     QT_TRANSLATE_NOOP,
@@ -55,7 +54,7 @@ from lisp.ui.ui_utils import css_to_dict, dict_to_css, translate
 class ListColumn:
     id: str
     baseName: str
-    widget: Type[QWidget]
+    widget: type[QWidget]
     resize: QHeaderView.ResizeMode | None = None
     width: int | None = None
     canHide: bool = True

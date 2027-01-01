@@ -105,7 +105,7 @@ def load_preset(name):
     """
     path = preset_path(name)
 
-    with open(path, mode="r") as in_file:
+    with open(path) as in_file:
         return json.load(in_file)
 
 

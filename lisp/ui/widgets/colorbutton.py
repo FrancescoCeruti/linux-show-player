@@ -65,4 +65,4 @@ class ColorButton(QPushButton):
         if e.button() == Qt.RightButton:
             self.setColor(None)
 
-        return super(ColorButton, self).mousePressEvent(e)
+        return super().mousePressEvent(e)

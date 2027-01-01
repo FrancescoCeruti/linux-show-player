@@ -1,1 +1,1 @@
-from .synchronizer import Synchronizer
+from .synchronizer import Synchronizer  # noqa: F401

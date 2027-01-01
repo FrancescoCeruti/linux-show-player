@@ -16,7 +16,7 @@
 # along with Linux Show Player.  If not, see <http://www.gnu.org/licenses/>.
 
 
-from .backend import Backend
+from .backend import Backend  # noqa: F401
 
 
 def set_backend(backend: Backend):

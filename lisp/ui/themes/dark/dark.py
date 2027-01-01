@@ -21,7 +21,7 @@ from PyQt5.QtGui import QColor, QPalette
 
 # Import resources
 # noinspection PyUnresolvedReferences
-from . import assets
+from . import assets  # noqa: F401
 
 
 class Dark:
@@ -56,5 +56,5 @@ class Dark:
 
         qt_app.setPalette(palette)
 
-        with open(Dark.QssPath, mode="r", encoding="utf-8") as f:
+        with open(Dark.QssPath, encoding="utf-8") as f:
             qt_app.setStyleSheet(f.read())

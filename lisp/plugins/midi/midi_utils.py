@@ -15,7 +15,7 @@
 # You should have received a copy of the GNU General Public License
 # along with Linux Show Player.  If not, see <http://www.gnu.org/licenses/>.
 
-from typing import Iterable
+from collections.abc import Iterable
 
 import mido
 from PyQt5.QtCore import QT_TRANSLATE_NOOP

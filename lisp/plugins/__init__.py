@@ -15,11 +15,9 @@
 # You should have received a copy of the GNU General Public License
 # along with Linux Show Player.  If not, see <http://www.gnu.org/licenses/>.
 
-from typing import Optional
-
 from lisp.core.plugins_manager import PluginsManager
 
-DefaultPluginsManager: Optional[PluginsManager] = None
+DefaultPluginsManager: PluginsManager | None = None
 
 
 def load_plugins(application, enable_user_plugins=True):

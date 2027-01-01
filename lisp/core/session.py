@@ -113,7 +113,7 @@ class SessionMigrator:
             )
 
         for name, plugin in self.plugins:
-            session_plugin_version = session_plugins_versions.get(name, None)
+            session_plugin_version = session_plugins_versions.get(name)
 
             if session_plugin_version is None:
                 continue

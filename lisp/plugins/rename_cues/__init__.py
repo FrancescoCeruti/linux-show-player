@@ -1,1 +1,1 @@
-from .rename_cues import RenameCues
+from .rename_cues import RenameCues  # noqa: F401

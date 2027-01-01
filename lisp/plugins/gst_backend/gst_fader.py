@@ -16,7 +16,6 @@
 # along with Linux Show Player.  If not, see <http://www.gnu.org/licenses/>.
 
 from time import perf_counter_ns
-from typing import Union
 
 from lisp.core.fade_functions import ntime, FadeInType, FadeOutType
 from lisp.core.fader import BaseFader
@@ -31,7 +30,7 @@ class GstFader(BaseFader):
         self,
         duration: float,
         to_value: float,
-        fade_type: Union[FadeInType, FadeOutType],
+        fade_type: FadeInType | FadeOutType,
     ) -> bool:
         base_value = getattr(self._target, self._attribute)
         value_diff = to_value - base_value

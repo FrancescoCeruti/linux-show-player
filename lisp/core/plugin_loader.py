@@ -16,7 +16,7 @@
 # along with Linux Show Player.  If not, see <http://www.gnu.org/licenses/>.
 
 import logging
-from typing import Dict, Type, Iterable, Optional
+from collections.abc import Iterable
 
 from lisp.core.plugin import Plugin, logger, PluginState
 from lisp.ui.ui_utils import translate
@@ -34,7 +34,7 @@ class PluginsLoader:
     def __init__(
         self,
         application,
-        plugins: Dict[str, Type[Plugin]],
+        plugins: dict[str, type[Plugin]],
     ):
         self.application = application
         self.plugins = plugins
@@ -53,7 +53,7 @@ class PluginsLoader:
             if plugin.is_enabled():
                 yield name
 
-    def _resolve_plugin_dependencies(self, plugin: Type[Plugin]):
+    def _resolve_plugin_dependencies(self, plugin: type[Plugin]):
         self.unresolved.add(plugin)
 
         try:
@@ -78,7 +78,7 @@ class PluginsLoader:
         plugins: Iterable[str],
         optionals: bool = False,
         log_level: int = logging.WARNING,
-        required_by: Optional[Type[Plugin]] = None,
+        required_by: type[Plugin] | None = None,
     ):
         for plugin_name in plugins:
             try:
@@ -100,7 +100,7 @@ class PluginsLoader:
                         PluginState.OptionalDependenciesNotSatisfied
                     )
 
-    def _load_plugin(self, plugin: Type[Plugin], name: str):
+    def _load_plugin(self, plugin: type[Plugin], name: str):
         try:
             # Create an instance of the plugin and yield it
             yield name, plugin(self.application)
@@ -115,7 +115,7 @@ class PluginsLoader:
                 f'Failed to initialize plugin: "{plugin.Name}"'
             ) from e
 
-    def _should_resolve(self, plugin: Type[Plugin]) -> bool:
+    def _should_resolve(self, plugin: type[Plugin]) -> bool:
         if plugin in self.failed:
             raise PluginLoadException(
                 f'Plugin is in error state: "{plugin.Name}"'
@@ -132,7 +132,7 @@ class PluginsLoader:
 
         return False
 
-    def _plugin_from_name(self, name: str) -> Type[Plugin]:
+    def _plugin_from_name(self, name: str) -> type[Plugin]:
         try:
             return self.plugins[name]
         except KeyError:

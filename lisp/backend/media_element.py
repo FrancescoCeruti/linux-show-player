@@ -16,7 +16,6 @@
 # along with Linux Show Player.  If not, see <http://www.gnu.org/licenses/>.
 
 from enum import Enum
-from typing import Optional
 
 from lisp.core.fader import BaseFader
 from lisp.core.has_properties import HasProperties
@@ -48,6 +47,6 @@ class MediaElement(HasProperties):
     MediaType = None
     Name = "Undefined"
 
-    def get_fader(self, property_name: str) -> Optional[BaseFader]:
+    def get_fader(self, property_name: str) -> BaseFader | None:
         """Get the appropriate fader object for the given property."""
         return None

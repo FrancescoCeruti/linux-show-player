@@ -33,7 +33,7 @@ PLUGINS_DIRECTORY = "lisp/plugins"
 
 
 def create_plugin(name: str):
-    print(">>> CREATE NEW PLUGIN: {}".format(name))
+    print(f">>> CREATE NEW PLUGIN: {name}")
 
     if not name.isidentifier():
         print("Invalid plugin name!", file=sys.stderr)
@@ -43,7 +43,7 @@ def create_plugin(name: str):
     class_name = module_to_class_name(name)
 
     os.makedirs(plugin_path)
-    print(">>> DIRECTORY {} CREATED".format(plugin_path))
+    print(f">>> DIRECTORY {plugin_path} CREATED")
 
     print(">>> CREATE DEFAULT SETTINGS FILE")
     copyfile(
@@ -55,7 +55,7 @@ def create_plugin(name: str):
     with open(os.path.join(plugin_path, "__init__.py"), "w") as init_file:
         init_file.write(
             "# Auto-generated __init__.py for plugin\n"
-            "from .{} import {}\n".format(name, class_name)
+            f"from .{name} import {class_name}  # noqa: F401\n"
         )
 
     print(">>> CREATE DEFAULT MAIN PLUGIN FILE")
@@ -63,10 +63,10 @@ def create_plugin(name: str):
         main_plugin.write(
             "# Auto-generated plugin\n"
             "from lisp.core.plugin import Plugin\n\n\n"
-            "class {0}(Plugin):\n"
-            '    Name = "{0}"\n'
+            f"class {class_name}(Plugin):\n"
+            f'    Name = "{class_name}"\n'
             '    Authors = ("Nobody", )\n'
-            '    Description = "No Description"\n'.format(class_name)
+            '    Description = "No Description"\n'
         )
 
     print(">>> DONE")

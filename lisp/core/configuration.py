@@ -242,7 +242,7 @@ class JSONFileConfiguration(Configuration):
         if not path.exists(file_path):
             return {}
 
-        with open(file_path, "r") as f:
+        with open(file_path) as f:
             if isinstance(content := json.load(f), dict):
                 return content
 

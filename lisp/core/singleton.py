@@ -29,7 +29,7 @@ class Singleton(type):
         except AttributeError:
             pass
 
-        cls.__instance = super(Singleton, cls).__call__(*args, **kwargs)
+        cls.__instance = super().__call__(*args, **kwargs)
         return cls.__instance
 
     @property
@@ -44,7 +44,7 @@ class ABCSingleton(ABCMeta):
         except AttributeError:
             pass
 
-        cls.__instance = super(ABCSingleton, cls).__call__(*args, **kwargs)
+        cls.__instance = super().__call__(*args, **kwargs)
         return cls.__instance
 
     @property
@@ -59,7 +59,7 @@ class QSingleton(type(QObject)):
         except AttributeError:
             pass
 
-        cls.__instance = super(QSingleton, cls).__call__(*args, **kwargs)
+        cls.__instance = super().__call__(*args, **kwargs)
         return cls.__instance
 
     @property
@@ -74,7 +74,7 @@ class QABCSingleton(QABCMeta):
         except AttributeError:
             pass
 
-        cls.__instance = super(QABCSingleton, cls).__call__(*args, **kwargs)
+        cls.__instance = super().__call__(*args, **kwargs)
         return cls.__instance
 
     @property

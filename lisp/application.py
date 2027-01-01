@@ -229,7 +229,7 @@ class Application(metaclass=Singleton):
     def __load_from_file(self, session_path):
         """Load a saved session from file"""
         try:
-            with open(session_path, mode="r", encoding="utf-8") as file:
+            with open(session_path, encoding="utf-8") as file:
                 session_dict = json.load(file)
 
             # Migrate the session data

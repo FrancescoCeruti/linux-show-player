@@ -15,7 +15,6 @@
 # You should have received a copy of the GNU General Public License
 # along with Linux Show Player.  If not, see <http://www.gnu.org/licenses/>.
 
-from typing import Optional
 
 from PyQt5.QtCore import QT_TRANSLATE_NOOP
 
@@ -67,7 +66,7 @@ class Volume(GstMediaElement):
 
     def get_controller(
         self, property_name: str
-    ) -> Optional[GstPropertyController]:
+    ) -> GstPropertyController | None:
         if property_name == "live_volume":
             return self.volume_controller
 

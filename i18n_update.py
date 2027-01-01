@@ -23,7 +23,7 @@ import sys
 import shutil
 from argparse import ArgumentParser
 from pathlib import Path
-from typing import Iterable
+from collections.abc import Iterable
 
 from scripts.pyts_update import TSTranslations, PyTrFinder, Obsolete
 
@@ -123,7 +123,7 @@ def pyts_update(
 
 def lrelease(locales: Iterable[str], options: Iterable[str] = ()):
     for locale in locales:
-        qm_file = QM_DIR.joinpath("base_{}.qm".format(locale))
+        qm_file = QM_DIR.joinpath(f"base_{locale}.qm")
         locale_path = TS_DIR.joinpath(locale)
         ts_files = source_files(locale_path, extensions=(".ts",))
 

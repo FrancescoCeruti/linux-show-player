@@ -1,1 +1,1 @@
-from .gst_backend import GstBackend
+from .gst_backend import GstBackend  # noqa: F401

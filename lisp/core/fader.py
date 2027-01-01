@@ -17,7 +17,6 @@
 
 from abc import abstractmethod, ABC
 from threading import Event
-from typing import Union
 
 from lisp.core.decorators import locked_method
 from lisp.core.fade_functions import ntime, FadeInType, FadeOutType
@@ -73,7 +72,7 @@ class BaseFader(ABC):
         self,
         duration: float,
         to_value: float,
-        fade_type: Union[FadeInType, FadeOutType],
+        fade_type: FadeInType | FadeOutType,
     ) -> bool:
         """
         :param duration: How much the fade should be long (in seconds)
@@ -124,7 +123,7 @@ class BaseFader(ABC):
         self,
         duration: float,
         to_value: float,
-        fade_type: Union[FadeInType, FadeOutType],
+        fade_type: FadeInType | FadeOutType,
     ) -> bool:
         pass
 
@@ -142,7 +141,7 @@ class DummyFader(BaseFader):
         self,
         duration: float,
         to_value: float,
-        fade_type: Union[FadeInType, FadeOutType],
+        fade_type: FadeInType | FadeOutType,
     ) -> bool:
         return True
 
@@ -165,7 +164,7 @@ class Fader(BaseFader):
         self,
         duration: float,
         to_value: float,
-        fade_type: Union[FadeInType, FadeOutType],
+        fade_type: FadeInType | FadeOutType,
     ) -> bool:
         self._time = 0
 

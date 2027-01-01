@@ -20,7 +20,6 @@ import itertools
 import logging
 import sys
 from os import path
-from typing import Dict, Type, Union
 
 from lisp import USER_PLUGINS_PATH, app_dirs, PLUGINS_PACKAGE, PLUGINS_PATH
 from lisp.core.configuration import JSONFileConfiguration, MigrationRunner
@@ -37,7 +36,7 @@ class PluginsManager:
         self.application = application
 
         self._enable_user_plugins = enable_user_plugins
-        self._plugins: Dict[str, Union[Plugin, Type[Plugin]]] = {}
+        self._plugins: dict[str, Plugin | type[Plugin]] = {}
 
     def load_plugins(self):
         """Load and instantiate available plugins."""

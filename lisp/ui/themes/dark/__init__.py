@@ -1,1 +1,1 @@
-from .dark import Dark
+from .dark import Dark  # noqa: F401

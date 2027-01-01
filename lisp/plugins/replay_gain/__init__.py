@@ -1,1 +1,1 @@
-from .replay_gain import ReplayGain
+from .replay_gain import ReplayGain  # noqa: F401

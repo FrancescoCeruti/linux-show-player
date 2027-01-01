@@ -8,7 +8,7 @@ import urllib.request
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from typing import Mapping
+from collections.abc import Mapping
 
 import toml
 from packaging.tags import Tag
