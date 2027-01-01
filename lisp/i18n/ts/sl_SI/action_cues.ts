@@ -4,22 +4,22 @@
   <context>
     <name>CollectionCue</name>
     <message>
-      <location filename="../../../plugins/action_cues/collection_cue.py" line="120"/>
+      <location filename="../../../plugins/action_cues/collection_cue.py" line="121"/>
       <source>Add</source>
       <translation>Dodaj</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/collection_cue.py" line="121"/>
+      <location filename="../../../plugins/action_cues/collection_cue.py" line="122"/>
       <source>Remove</source>
       <translation>Odstrani</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/collection_cue.py" line="195"/>
+      <location filename="../../../plugins/action_cues/collection_cue.py" line="196"/>
       <source>Cue</source>
       <translation>Vrsta</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/collection_cue.py" line="196"/>
+      <location filename="../../../plugins/action_cues/collection_cue.py" line="197"/>
       <source>Action</source>
       <translation>Akcija</translation>
     </message>
@@ -27,37 +27,37 @@
   <context>
     <name>CommandCue</name>
     <message>
-      <location filename="../../../plugins/action_cues/command_cue.py" line="156"/>
+      <location filename="../../../plugins/action_cues/command_cue.py" line="157"/>
       <source>Command</source>
       <translation>Ukaz</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/command_cue.py" line="158"/>
+      <location filename="../../../plugins/action_cues/command_cue.py" line="159"/>
       <source>Command to execute, as in a shell</source>
       <translation>Ukaz za izvršitev, kot v ukazni lupini</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/command_cue.py" line="161"/>
+      <location filename="../../../plugins/action_cues/command_cue.py" line="162"/>
       <source>Discard command output</source>
       <translation>Zavrži izhod ukaza</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/command_cue.py" line="164"/>
+      <location filename="../../../plugins/action_cues/command_cue.py" line="165"/>
       <source>Ignore command errors</source>
       <translation>Ignoriraj napake ukaza</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/command_cue.py" line="167"/>
+      <location filename="../../../plugins/action_cues/command_cue.py" line="168"/>
       <source>Kill instead of terminate</source>
       <translation>Kill namesto terminate</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/command_cue.py" line="170"/>
+      <location filename="../../../plugins/action_cues/command_cue.py" line="171"/>
       <source>Run the command on the host system</source>
       <translation type="unfinished">Run the command on the host system</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/command_cue.py" line="91"/>
+      <location filename="../../../plugins/action_cues/command_cue.py" line="92"/>
       <source>Command cue ended with an error status. Exit code: {}</source>
       <translation type="unfinished">Command cue ended with an error status. Exit code: {}</translation>
     </message>
@@ -88,9 +88,9 @@
       <translation>Ukazna vrsta</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/stop_all.py" line="29"/>
-      <source>Stop-All</source>
-      <translation>Ustavi vse</translation>
+      <location filename="../../../plugins/action_cues/global_action_cue.py" line="29"/>
+      <source>Global Action</source>
+      <translation type="unfinished">Global Action</translation>
     </message>
     <message>
       <location filename="../../../plugins/action_cues/index_action_cue.py" line="39"/>
@@ -104,34 +104,42 @@
     </message>
   </context>
   <context>
+    <name>GlobalActionCue</name>
+    <message>
+      <location filename="../../../plugins/action_cues/global_action_cue.py" line="85"/>
+      <source>Action</source>
+      <translation type="unfinished">Action</translation>
+    </message>
+  </context>
+  <context>
     <name>IndexActionCue</name>
     <message>
-      <location filename="../../../plugins/action_cues/index_action_cue.py" line="76"/>
+      <location filename="../../../plugins/action_cues/index_action_cue.py" line="77"/>
       <source>No suggestion</source>
       <translation type="unfinished">No suggestion</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/index_action_cue.py" line="130"/>
+      <location filename="../../../plugins/action_cues/index_action_cue.py" line="131"/>
       <source>Index</source>
       <translation>Indeks</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/index_action_cue.py" line="132"/>
+      <location filename="../../../plugins/action_cues/index_action_cue.py" line="133"/>
       <source>Use a relative index</source>
       <translation>Uporabi relativni indeks</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/index_action_cue.py" line="135"/>
+      <location filename="../../../plugins/action_cues/index_action_cue.py" line="136"/>
       <source>Target index</source>
       <translation>Ciljni indeks</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/index_action_cue.py" line="137"/>
+      <location filename="../../../plugins/action_cues/index_action_cue.py" line="138"/>
       <source>Action</source>
       <translation>Akcija</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/index_action_cue.py" line="140"/>
+      <location filename="../../../plugins/action_cues/index_action_cue.py" line="141"/>
       <source>Suggested cue name</source>
       <translation type="unfinished">Suggested cue name</translation>
     </message>
@@ -139,27 +147,27 @@
   <context>
     <name>SeekCue</name>
     <message>
-      <location filename="../../../plugins/action_cues/seek_cue.py" line="110"/>
+      <location filename="../../../plugins/action_cues/seek_cue.py" line="111"/>
       <source>Cue</source>
       <translation>Vrsta</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/seek_cue.py" line="111"/>
+      <location filename="../../../plugins/action_cues/seek_cue.py" line="112"/>
       <source>Click to select</source>
       <translation>Klikni za izbor</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/seek_cue.py" line="112"/>
+      <location filename="../../../plugins/action_cues/seek_cue.py" line="113"/>
       <source>Not selected</source>
       <translation>Ni izbrano</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/seek_cue.py" line="113"/>
+      <location filename="../../../plugins/action_cues/seek_cue.py" line="114"/>
       <source>Seek</source>
       <translation>Iskanje</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/seek_cue.py" line="114"/>
+      <location filename="../../../plugins/action_cues/seek_cue.py" line="115"/>
       <source>Time to reach</source>
       <translation>Čas za dosego</translation>
     </message>
@@ -167,68 +175,55 @@
   <context>
     <name>SettingsPageName</name>
     <message>
-      <location filename="../../../plugins/action_cues/seek_cue.py" line="69"/>
+      <location filename="../../../plugins/action_cues/seek_cue.py" line="70"/>
       <source>Seek Settings</source>
       <translation>Nastavitve iskanja</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/collection_cue.py" line="118"/>
+      <location filename="../../../plugins/action_cues/collection_cue.py" line="119"/>
       <source>Edit Collection</source>
       <translation>Uredi zbirko</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/command_cue.py" line="126"/>
+      <location filename="../../../plugins/action_cues/command_cue.py" line="127"/>
       <source>Command</source>
       <translation>Ukaz</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/stop_all.py" line="52"/>
-      <source>Stop Settings</source>
-      <translation>Nastavitve ustavitve</translation>
-    </message>
-    <message>
-      <location filename="../../../plugins/action_cues/index_action_cue.py" line="74"/>
+      <location filename="../../../plugins/action_cues/index_action_cue.py" line="75"/>
       <source>Action Settings</source>
       <translation>Nastavitve akcije</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/volume_control.py" line="132"/>
+      <location filename="../../../plugins/action_cues/volume_control.py" line="133"/>
       <source>Volume Settings</source>
       <translation>Nastavitve glasnosti</translation>
     </message>
   </context>
   <context>
-    <name>StopAll</name>
-    <message>
-      <location filename="../../../plugins/action_cues/stop_all.py" line="82"/>
-      <source>Stop Action</source>
-      <translation>Akcija ustavitve</translation>
-    </message>
-  </context>
-  <context>
     <name>VolumeControl</name>
     <message>
-      <location filename="../../../plugins/action_cues/volume_control.py" line="190"/>
+      <location filename="../../../plugins/action_cues/volume_control.py" line="191"/>
       <source>Cue</source>
       <translation>Vrsta</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/volume_control.py" line="191"/>
+      <location filename="../../../plugins/action_cues/volume_control.py" line="192"/>
       <source>Click to select</source>
       <translation>Klikni za izbor</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/volume_control.py" line="192"/>
+      <location filename="../../../plugins/action_cues/volume_control.py" line="193"/>
       <source>Not selected</source>
       <translation>Ni izbrano</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/volume_control.py" line="193"/>
+      <location filename="../../../plugins/action_cues/volume_control.py" line="194"/>
       <source>Volume to reach</source>
       <translation>Glasnost za dosego</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/volume_control.py" line="194"/>
+      <location filename="../../../plugins/action_cues/volume_control.py" line="195"/>
       <source>Fade</source>
       <translation>Pojenjanje</translation>
     </message>
@@ -236,7 +231,7 @@
   <context>
     <name>VolumeControlError</name>
     <message>
-      <location filename="../../../plugins/action_cues/volume_control.py" line="123"/>
+      <location filename="../../../plugins/action_cues/volume_control.py" line="124"/>
       <source>Error during cue execution.</source>
       <translation type="unfinished">Error during cue execution.</translation>
     </message>
