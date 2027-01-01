@@ -1,5 +1,4 @@
 {
-    "_version_": "1.2",
     "_enabled_": true,
     "port": 9090,
     "protocol": "http",

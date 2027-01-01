@@ -27,12 +27,22 @@ from PyQt5.QtCore import QLocale, QLibraryInfo, QTimer
 from PyQt5.QtGui import QIcon
 from PyQt5.QtWidgets import QApplication
 
-from lisp import app_dirs, DEFAULT_APP_CONFIG, USER_APP_CONFIG, plugins
+from lisp import (
+    app_dirs,
+    __version__ as APP_VERSION,
+    APP_DIR,
+    DEFAULT_APP_CONFIG,
+    USER_APP_CONFIG,
+    plugins,
+)
 from lisp.application import Application
-from lisp.core.configuration import JSONFileConfiguration
+from lisp.core.configuration import JSONFileConfiguration, MigrationRunner
+from lisp.core.migrations import forward_version_dir, reset_version_dir
 from lisp.ui import themes
 from lisp.ui.icons import IconTheme
 from lisp.ui.ui_utils import install_translation, PyQtUnixSignalHandler
+
+logger = logging.getLogger(__name__)
 
 
 def main():
@@ -57,6 +67,11 @@ def main():
     )
     parser.add_argument(
         "--locale", default="", help="Force specified locale/language"
+    )
+    parser.add_argument(
+        "--reset-config",
+        action="store_true",
+        help="Reset the user configuration to defaults",
     )
 
     args = parser.parse_args()
@@ -102,8 +117,23 @@ def main():
     file_handler.setFormatter(default_formatter)
     root_logger.addHandler(file_handler)
 
+    if args.reset_config:
+        # Reset the user configuration
+        reset_version_dir(app_dirs.user_config_dir)
+    else:
+        # Copy configurations from a previous version, when the current config dir is empty
+        forward_version_dir(app_dirs.user_config_dir)
+
     # Load application configuration
-    app_conf = JSONFileConfiguration(USER_APP_CONFIG, DEFAULT_APP_CONFIG)
+    app_conf = JSONFileConfiguration(
+        USER_APP_CONFIG,
+        DEFAULT_APP_CONFIG,
+        migrations=MigrationRunner(
+            os.path.join(APP_DIR, "migrations", "config"),
+            "lisp.migrations.config",
+            APP_VERSION,
+        ),
+    )
 
     # Create the QApplication
     qt_app = QApplication(sys.argv)

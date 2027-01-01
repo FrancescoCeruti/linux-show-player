@@ -23,9 +23,9 @@ from os import path
 from typing import Dict, Type, Union
 
 from lisp import USER_PLUGINS_PATH, app_dirs, PLUGINS_PACKAGE, PLUGINS_PATH
-from lisp.core.configuration import JSONFileConfiguration, DummyConfiguration
+from lisp.core.configuration import JSONFileConfiguration, MigrationRunner
 from lisp.core.loading import load_classes
-from lisp.core.plugin import Plugin, PluginNotLoadedError, PluginState
+from lisp.core.plugin import Plugin, PluginNotLoadedError
 from lisp.core.plugin_loader import PluginsLoader
 from lisp.ui.ui_utils import translate, install_translation
 
@@ -33,9 +33,6 @@ logger = logging.getLogger(__name__)
 
 
 class PluginsManager:
-    # Fallback plugin configuration
-    FALLBACK_CONFIG_PATH = path.join(PLUGINS_PATH, "default.json")
-
     def __init__(self, application, enable_user_plugins=True):
         self.application = application
 
@@ -83,20 +80,18 @@ class PluginsManager:
             return
 
         try:
+            module = inspect.getmodule(plugin)
             mod_path = path.dirname(inspect.getfile(plugin))
-            mod_name = plugin.__module__.split(".")[-1]
-
-            # Load plugin configuration
-            user_config_path = path.join(
-                app_dirs.user_config_dir, mod_name + ".json"
-            )
-            default_config_path = path.join(mod_path, "default.json")
-            if not path.exists(default_config_path):
-                # Configuration for file
-                default_config_path = self.FALLBACK_CONFIG_PATH
+            mod_name = module.__name__.split(".")[-1]
 
             plugin.Config = JSONFileConfiguration(
-                user_config_path, default_config_path
+                path.join(app_dirs.user_config_dir, mod_name + ".json"),
+                path.join(mod_path, "default.json"),
+                migrations=MigrationRunner(
+                    path.join(mod_path, "migrations", "config"),
+                    f"{module.__package__}.migrations.config",
+                    plugin.Version,
+                ),
             )
 
             # Load plugin translations

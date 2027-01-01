@@ -19,13 +19,13 @@ import inspect
 import logging
 import os
 from collections.abc import Collection
-from importlib import import_module
 from pathlib import Path
 
 from packaging.version import parse as version_parse
 
 from lisp.core.collections.dotdict import DotDict
 from lisp.core.has_properties import HasInstanceProperties, Property
+from lisp.core.migrations import run_migrations
 from lisp.core.signal import Signal
 from lisp.core.util import typename
 
@@ -104,12 +104,12 @@ class SessionMigrator:
             logger.debug(
                 f"Version mismatch for application: found {session_app_version} - current {self.app_version}"
             )
-            has_run_migrations |= self.migrate_package(
+            has_run_migrations |= run_migrations(
+                self.app_dir.joinpath("migrations", "session"),
+                "lisp.migrations.session",
+                session_app_version,
                 session_path,
                 session,
-                "lisp.migrations",
-                self.app_dir.joinpath("migrations"),
-                session_app_version,
             )
 
         for name, plugin in self.plugins:
@@ -129,53 +129,15 @@ class SessionMigrator:
             logger.debug(
                 f"Version mismatch for plugin {name}: found {session_plugin_version} - current {plugin.Version}"
             )
-            has_run_migrations |= self.migrate_package(
+            has_run_migrations |= run_migrations(
+                plugin_dir.joinpath("migrations", "session"),
+                f"{module.__package__}.migrations.session",
+                session_plugin_version,
                 session_path,
                 session,
-                f"{module.__package__}.migrations",
-                plugin_dir.joinpath("migrations"),
-                session_plugin_version,
             )
 
         return has_run_migrations
-
-    def migrate_package(
-        self,
-        session_path: str,
-        session: DotDict,
-        package: str,
-        package_path: Path,
-        package_version: str,
-    ) -> bool:
-        migrations = [
-            path.stem
-            for path in package_path.glob("*.py")
-            if path.is_file() and path.stem != "__init__"
-        ]
-
-        if len(migrations) <= 0:
-            return False
-
-        # Add a "start" migration, and sort the list,
-        # then we slice the list to find the migrations we need to apply
-        start_migration = package_version.replace(".", "_")
-        migrations.append(f"from_{start_migration}")
-        migrations.sort(key=self.migrations_sort_key)
-        migrations = migrations[
-            migrations.index(f"from_{start_migration}") + 1 :
-        ]
-
-        for name in migrations:
-            module_path = f"{package}.{name}"
-            module = import_module(module_path)
-
-            if hasattr(module, "migrate"):
-                logger.debug(f"Running session migration: {module_path}")
-                module.migrate(session_path, session)
-            else:
-                logger.warning(f"Invalid session migration: {module_path}")
-
-        return len(migrations) > 0
 
     @staticmethod
     def guess_missing_version(session_dict: DotDict) -> str:
@@ -183,7 +145,3 @@ class SessionMigrator:
             return "0.6.0"
 
         return "0.5.0"
-
-    @staticmethod
-    def migrations_sort_key(version: str):
-        return version_parse(version.replace("from_", "").replace("_", "."))

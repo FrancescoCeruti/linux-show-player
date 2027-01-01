@@ -1,5 +1,4 @@
 {
-    "_version_": "2",
     "_enabled_": true,
     "inPort": 9000,
     "outPort": 9001,

@@ -15,14 +15,17 @@
 # You should have received a copy of the GNU General Public License
 # along with Linux Show Player.  If not, see <http://www.gnu.org/licenses/>.
 
+from copy import deepcopy
 import json
 import logging
 from abc import ABCMeta, abstractmethod
 from os import path
-from shutil import copyfile
-from typing import Mapping
+from pathlib import Path
+
+from packaging.version import Version
 
 from lisp.core.collections.dotdict import _UNSET, DotDict, PathError
+from lisp.core.migrations import run_migrations
 from lisp.core.signal import Signal
 from lisp.core.util import dict_merge_diff
 from lisp.ui.ui_utils import translate
@@ -72,11 +75,14 @@ class Configuration(DotDict, metaclass=ABCMeta):
 
         return changed
 
-    def update(self, other: dict):
-        diff = dict_merge_diff(self._root, other)
-        if diff:
+    def update(self, other: dict) -> bool:
+        if diff := dict_merge_diff(self._root, other):
             super().update(diff)
             self.updated.emit(diff)
+
+            return True
+
+        return False
 
 
 class DummyConfiguration(Configuration):
@@ -89,39 +95,88 @@ class DummyConfiguration(Configuration):
         pass
 
 
+class MigrationRunner:
+    """A set of versioned content migrations for a package.
+
+    Bundles the migrations package, its filesystem path, and the version the
+    data is migrating from, so callers pass a single object around.
+    """
+
+    def __init__(
+        self, package_path: str, package_name: str, target_version: str
+    ):
+        self.package_path = package_path
+        self.package_name = package_name
+        self.target_version = target_version
+
+    def migrate(self, from_version: str, to_migrate: dict) -> bool:
+        target_version_obj = Version(self.target_version)
+        from_version_obj = Version(from_version)
+
+        if target_version_obj == from_version_obj:
+            return False
+
+        if target_version_obj < from_version_obj:
+            raise ValueError("Configuration downgrade is not supported.")
+
+        return run_migrations(
+            self.package_path,
+            self.package_name,
+            from_version,
+            DotDict(to_migrate),
+        )
+
+
 class JSONFileConfiguration(Configuration):
     """Read/Write configurations from/to a JSON file.
 
-    Two path must be provided on creation, user-path and default-path,
-    the first one is used to read/write, the second is copied over when the
-    first is not available or the version value is different.
+    Two paths must be provided on creation: the user-path is used to read and
+    write the configuration, while the default-path holds the built-in
+    defaults.
+
+    On every read the user configuration is merged over the defaults (the user
+    takes precedence). Migrations (`from_X`modules inside `migrations_package`)
+    are run over the user configuration before merging when `from_version` is set.
 
     While the default-path can (and should) be read-only, the user-path must
-    be writeable by the application.
-
-    The version value should be located at "_version_", the value can be
-    anything. If the default and user value are different or missing the default
-    configuration is copied over.
+    be writable by the application.
     """
 
-    def __init__(self, user_path, default_path, read=True):
+    def __init__(
+        self,
+        user_path: str,
+        default_path: str,
+        migrations: MigrationRunner,
+        read: bool = True,
+    ):
         super().__init__()
 
         self.user_path = user_path
         self.default_path = default_path
+        self.migrations = migrations
 
         if read:
             self.read()
 
     def read(self):
-        self._check_file()
-        self._root = self._read_json(self.user_path)
+        defaults = self._read_json(self.default_path)
+        user = self._read_json(self.user_path)
 
         logger.debug(
             translate(
                 "ConfigurationDebug", "Configuration read from {}"
             ).format(self.user_path)
         )
+
+        migrated = self._migrate(user)
+
+        # Merge the user configuration over the defaults (user wins).
+        self._root = defaults
+        self.update(migrated)
+
+        # Write the effective config when needed
+        if dict_merge_diff(user, self._root):
+            self.write()
 
     def write(self):
         with open(self.user_path, "w") as f:
@@ -133,30 +188,62 @@ class JSONFileConfiguration(Configuration):
             ).format(self.user_path)
         )
 
-    def _check_file(self):
-        """Ensure the last configuration is present at the user-path position"""
-        if path.exists(self.user_path):
-            # Read default configuration
-            default = self._read_json(self.default_path)
-            default = default.get("_version_", object())
+    def _migrate(self, to_migrate: dict) -> dict:
+        if not to_migrate:
+            return {"__version__": self.migrations.target_version}
 
-            # Read user configuration
-            user = self._read_json(self.user_path)
-            user = user.get("_version_", object())
+        migrated = deepcopy(to_migrate)
+        migrated.pop("_version_", None)
 
-            # if the user and default version are the same we are good
-            if user == default:
-                return
+        # Run content migrations on the user configuration, and sync the version.
+        # If the migration fails, we discard the user config
+        from_version = migrated.get("__version__", "0")
+        try:
+            self.migrations.migrate(from_version, migrated)
+            migrated["__version__"] = self.migrations.target_version
 
-        # Copy the new configuration
-        copyfile(self.default_path, self.user_path)
+            return migrated
+        except Exception:
+            logger.exception(
+                translate(
+                    "ConfigurationError",
+                    "Cannot migrate configuration from {}. Default values will be used instead.",
+                ).format(self.user_path)
+            )
+            self._backup_user_file(from_version)
+
+            return {"__version__": self.migrations.target_version}
+
+    def _backup_user_file(self, version: str):
+        user_file = Path(self.user_path)
+        if not user_file.exists():
+            return None
+
+        version = version.replace("/", "_").replace("\\", "_")
+        backup_file = user_file.with_suffix(f".{version}.json.bak")
+        counter = 1
+        while backup_file.exists():
+            backup_file = user_file.with_suffix(
+                f".{version}_{counter}.json.bak"
+            )
+            counter += 1
+
+        user_file.replace(backup_file)
+
         logger.info(
             translate(
-                "ConfigurationInfo", "New configuration installed at {}"
-            ).format(self.user_path)
+                "ConfigurationInfo",
+                "Previous configuration backed up at {}",
+            ).format(str(backup_file))
         )
 
     @staticmethod
-    def _read_json(file_path):
+    def _read_json(file_path) -> dict:
+        if not path.exists(file_path):
+            return {}
+
         with open(file_path, "r") as f:
-            return json.load(f)
+            if isinstance(content := json.load(f), dict):
+                return content
+
+        return {}

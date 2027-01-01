@@ -70,7 +70,7 @@ class Plugin:
     @classmethod
     def is_enabled(cls) -> bool:
         """Returns True if the plugin is configured as 'enabled'."""
-        return cls.CorePlugin or cls.Config.get("_enabled_", False)
+        return cls.CorePlugin or cls.Config.get("_enabled_", True)
 
     @classmethod
     def set_enabled(cls, enabled: bool):
