@@ -16,17 +16,18 @@
 # along with Linux Show Player.  If not, see <http://www.gnu.org/licenses/>.
 
 from PyQt5.QtCore import QT_TRANSLATE_NOOP, Qt
-from PyQt5.QtWidgets import QComboBox, QGroupBox, QVBoxLayout
+from PyQt5.QtWidgets import QGroupBox, QVBoxLayout
 
 from lisp.core.properties import Property
 from lisp.cues.cue import Cue, CueAction
 from lisp.ui.settings.cue_settings import CueSettingsRegistry
 from lisp.ui.settings.pages import SettingsPage
 from lisp.ui.ui_utils import translate
+from lisp.ui.widgets import CueActionComboBox
 
 
-class StopAll(Cue):
-    Name = QT_TRANSLATE_NOOP("CueName", "Stop-All")
+class GlobalActionCue(Cue):
+    Name = QT_TRANSLATE_NOOP("CueName", "Global Action")
     Category = QT_TRANSLATE_NOOP("CueCategory", "Action cues")
 
     CueActions = (
@@ -49,8 +50,8 @@ class StopAll(Cue):
         self.app.layout.execute_all(action=CueAction(self.action), quiet=True)
 
 
-class StopAllSettings(SettingsPage):
-    Name = QT_TRANSLATE_NOOP("SettingsPageName", "Stop Settings")
+class GlobalActionCueSettings(SettingsPage):
+    Name = QT_TRANSLATE_NOOP("SettingsPageName", "Action Settings")
 
     SupportedActions = [
         CueAction.Stop,
@@ -59,6 +60,8 @@ class StopAllSettings(SettingsPage):
         CueAction.FadeOutPause,
         CueAction.Interrupt,
         CueAction.FadeOutInterrupt,
+        CueAction.Resume,
+        CueAction.FadeInResume,
     ]
 
     def __init__(self, **kwargs):
@@ -70,17 +73,17 @@ class StopAllSettings(SettingsPage):
         self.group.setLayout(QVBoxLayout(self.group))
         self.layout().addWidget(self.group)
 
-        self.actionCombo = QComboBox(self.group)
-        for action in StopAllSettings.SupportedActions:
-            self.actionCombo.addItem(
-                translate("CueAction", action.name), action.value
-            )
+        self.actionCombo = CueActionComboBox(
+            GlobalActionCueSettings.SupportedActions,
+            mode=CueActionComboBox.Mode.Value,
+            parent=self.group,
+        )
         self.group.layout().addWidget(self.actionCombo)
 
         self.retranslateUi()
 
     def retranslateUi(self):
-        self.group.setTitle(translate("StopAll", "Stop Action"))
+        self.group.setTitle(translate("GlobalActionCue", "Action"))
 
     def enableCheck(self, enabled):
         self.setGroupEnabled(self.group, enabled)
@@ -92,9 +95,7 @@ class StopAllSettings(SettingsPage):
         return {}
 
     def loadSettings(self, settings):
-        self.actionCombo.setCurrentText(
-            translate("CueAction", settings.get("action", ""))
-        )
+        self.actionCombo.setCurrentItem(settings.get("action", ""))
 
 
-CueSettingsRegistry().add(StopAllSettings, StopAll)
+CueSettingsRegistry().add(GlobalActionCueSettings, GlobalActionCue)

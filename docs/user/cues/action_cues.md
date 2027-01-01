@@ -17,10 +17,10 @@ The execution is instantaneous, it doesn't keep track of the status of triggered
 You can Add cues to the collection via the `Add` button, and remove the selected one with the `Remove` button.
 To edit a value (Cue, Action) `Double-Click` on it.
 
-## Stop All
+## Global Action
 
-This cue simply stop all the running cues,
-the "stop" action can be configured via the **Stop Settings** tab in the cue edit dialog.
+This cue executes a configurable action on all the cues.\
+The action can be configured via the **Action Settings** tab in the cue edit dialog.
 
 ## Seek Action
 
