@@ -88,9 +88,9 @@
       <translation>Cue de commande</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/stop_all.py" line="29"/>
-      <source>Stop-All</source>
-      <translation>Tout arrêter</translation>
+      <location filename="../../../plugins/action_cues/global_action_cue.py" line="29"/>
+      <source>Global Action</source>
+      <translation type="unfinished">Global Action</translation>
     </message>
     <message>
       <location filename="../../../plugins/action_cues/index_action_cue.py" line="39"/>
@@ -101,6 +101,14 @@
       <location filename="../../../plugins/action_cues/volume_control.py" line="54"/>
       <source>Volume Control</source>
       <translation>Contrôle du volume</translation>
+    </message>
+  </context>
+  <context>
+    <name>GlobalActionCue</name>
+    <message>
+      <location filename="../../../plugins/action_cues/global_action_cue.py" line="85"/>
+      <source>Action</source>
+      <translation type="unfinished">Action</translation>
     </message>
   </context>
   <context>
@@ -182,11 +190,6 @@
       <translation>Commande</translation>
     </message>
     <message>
-      <location filename="../../../plugins/action_cues/stop_all.py" line="53"/>
-      <source>Stop Settings</source>
-      <translation>Paramètres d&apos;arrêt</translation>
-    </message>
-    <message>
       <location filename="../../../plugins/action_cues/index_action_cue.py" line="75"/>
       <source>Action Settings</source>
       <translation>Paramètres d&apos;action</translation>
@@ -195,14 +198,6 @@
       <location filename="../../../plugins/action_cues/volume_control.py" line="133"/>
       <source>Volume Settings</source>
       <translation>Préférences de volume</translation>
-    </message>
-  </context>
-  <context>
-    <name>StopAll</name>
-    <message>
-      <location filename="../../../plugins/action_cues/stop_all.py" line="83"/>
-      <source>Stop Action</source>
-      <translation>Action d&apos;arrêt</translation>
     </message>
   </context>
   <context>
