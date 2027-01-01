@@ -18,7 +18,7 @@
 
 import logging
 from enum import Enum
-from threading import Lock
+from threading import RLock
 
 from lisp.core.clock import Clock
 from lisp.core.signal import Connection
@@ -56,7 +56,8 @@ class TimecodeCueTracker:
         self.__track = 0
         self.__replace_hours = False
 
-        self.__lock = Lock()
+        # Re-entrant: `send` can call `untrack` when the protocol fails
+        self.__lock = RLock()
 
     @property
     def cue(self):
@@ -96,10 +97,13 @@ class TimecodeCueTracker:
         self.__replace_hours = cue.timecode["replace_hours"]
         self.__track = cue.timecode["track"] if self.__replace_hours else -1
 
-        # Send a "starting" time
-        self.send(self.__cue.current_time())
-        # Start watching the new cue
-        self.__cue_time.notify.connect(self.send, Connection.QtQueued)
+        # Send a "starting" time, if this fails the cue is untracked
+        self.send(cue.current_time())
+
+        # Start watching the new cue, unless it was untracked in the meantime
+        with self.__lock:
+            if self.__cue is cue:
+                self.__cue_time.notify.connect(self.send, Connection.QtQueued)
 
     def untrack(self):
         """Stop tracking the current cue"""
